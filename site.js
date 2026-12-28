@@ -6,10 +6,10 @@ const rpc=(f,b)=>fetch(U+f,{method:"POST",keepalive:true,headers:{apikey:C,"Cont
 const conta=e=>rpc("contar",{p_evento:e}).catch(()=>{});
 if(document.body.dataset.v)conta("visita");
 document.querySelectorAll("[data-e]").forEach(a=>a.addEventListener("click",()=>conta(a.dataset.e)));
-const f=document.querySelector("form");
+const f=document.querySelector("form:not(.calc)");
 if(f)f.addEventListener("submit",async ev=>{ev.preventDefault();const er=f.querySelector(".e"),b=f.querySelector("button");er.textContent="";
  if(f.site.value)return;b.disabled=true;
- try{const r=await rpc("cadastrar",{p_email:f.email.value,p_nome:f.nome.value,p_aceita:f.aceita.checked});
+ try{const r=await rpc("cadastrar",{p_email:f.email.value,p_nome:f.nome?f.nome.value:"",p_aceita:f.aceita.checked});
   if(r.ok&&await r.json()===true){location.href=(N?N+"-":"")+"obrigado.html";return}
   er.textContent="Não consegui salvar. Confira o e-mail e tente de novo."}
  catch(e){er.textContent="Sem conexão agora. Tente de novo em um minuto."}b.disabled=false});
